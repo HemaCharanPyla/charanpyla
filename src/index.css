@@ -1,0 +1,413 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Cyberpunk Dark Theme */
+    --background: 120 10% 2%;
+    --foreground: 120 100% 85%;
+
+    --card: 120 8% 4%;
+    --card-foreground: 120 100% 85%;
+
+    --popover: 120 8% 4%;
+    --popover-foreground: 120 100% 85%;
+
+    --primary: 145 100% 50%;
+    --primary-foreground: 120 10% 2%;
+
+    --secondary: 185 100% 45%;
+    --secondary-foreground: 120 10% 2%;
+
+    --muted: 120 5% 12%;
+    --muted-foreground: 120 20% 50%;
+
+    --accent: 145 100% 50%;
+    --accent-foreground: 120 10% 2%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 120 20% 15%;
+    --input: 120 20% 15%;
+    --ring: 145 100% 50%;
+
+    --radius: 0.25rem;
+
+    /* Custom Cyberpunk Variables */
+    --neon-green: 145 100% 50%;
+    --neon-cyan: 185 100% 50%;
+    --terminal-bg: 120 8% 3%;
+    --scanline-opacity: 0.03;
+    --glow-intensity: 0.6;
+  }
+
+  .dark {
+    --background: 120 10% 2%;
+    --foreground: 120 100% 85%;
+    --card: 120 8% 4%;
+    --card-foreground: 120 100% 85%;
+    --popover: 120 8% 4%;
+    --popover-foreground: 120 100% 85%;
+    --primary: 145 100% 50%;
+    --primary-foreground: 120 10% 2%;
+    --secondary: 185 100% 45%;
+    --secondary-foreground: 120 10% 2%;
+    --muted: 120 5% 12%;
+    --muted-foreground: 120 20% 50%;
+    --accent: 145 100% 50%;
+    --accent-foreground: 120 10% 2%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 120 20% 15%;
+    --input: 120 20% 15%;
+    --ring: 145 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-mono antialiased;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  ::selection {
+    @apply bg-primary text-primary-foreground;
+  }
+}
+
+@layer components {
+  /* Glitch Text Effect */
+  .glitch {
+    position: relative;
+    animation: glitch-skew 1s infinite linear alternate-reverse;
+  }
+
+  .glitch::before,
+  .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .glitch::before {
+    left: 2px;
+    text-shadow: -2px 0 hsl(var(--secondary));
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim 5s infinite linear alternate-reverse;
+  }
+
+  .glitch::after {
+    left: -2px;
+    text-shadow: -2px 0 hsl(var(--primary));
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim2 5s infinite linear alternate-reverse;
+  }
+
+  /* Terminal Cursor */
+  .terminal-cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.1em;
+    background: hsl(var(--primary));
+    margin-left: 2px;
+    animation: blink 1s step-end infinite;
+    vertical-align: text-bottom;
+  }
+
+  /* CRT Scanlines Overlay */
+  .scanlines::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.15) 0px,
+      rgba(0, 0, 0, 0.15) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+    z-index: 9999;
+    opacity: var(--scanline-opacity);
+  }
+
+  /* Neon Glow Effects */
+  .neon-glow {
+    text-shadow: 
+      0 0 5px hsl(var(--primary)),
+      0 0 10px hsl(var(--primary)),
+      0 0 20px hsl(var(--primary)),
+      0 0 40px hsl(var(--primary) / 0.5);
+  }
+
+  .neon-glow-subtle {
+    text-shadow: 
+      0 0 5px hsl(var(--primary) / 0.5),
+      0 0 10px hsl(var(--primary) / 0.3);
+  }
+
+  .neon-border {
+    box-shadow: 
+      0 0 5px hsl(var(--primary) / 0.5),
+      0 0 10px hsl(var(--primary) / 0.3),
+      inset 0 0 5px hsl(var(--primary) / 0.1);
+  }
+
+  .neon-border-cyan {
+    box-shadow: 
+      0 0 5px hsl(var(--secondary) / 0.5),
+      0 0 10px hsl(var(--secondary) / 0.3),
+      inset 0 0 5px hsl(var(--secondary) / 0.1);
+  }
+
+  /* Terminal Card */
+  .terminal-card {
+    @apply relative bg-card border border-border rounded-sm overflow-hidden;
+    background: linear-gradient(180deg, hsl(var(--card)) 0%, hsl(120 8% 2%) 100%);
+  }
+
+  .terminal-card::before {
+    content: '';
+    @apply absolute top-0 left-0 right-0 h-6 bg-muted flex items-center;
+    background: hsl(var(--muted));
+  }
+
+  /* Skill Bar */
+  .skill-bar {
+    @apply relative h-2 bg-muted rounded-full overflow-hidden;
+  }
+
+  .skill-bar-fill {
+    @apply absolute top-0 left-0 h-full rounded-full;
+    background: linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+    box-shadow: 0 0 10px hsl(var(--primary) / 0.5);
+  }
+
+  /* Hero Button Styles */
+  .btn-hero {
+    @apply relative px-8 py-3 font-semibold uppercase tracking-wider transition-all duration-300;
+    @apply border border-primary bg-transparent text-primary;
+    @apply hover:bg-primary hover:text-primary-foreground;
+    box-shadow: 0 0 10px hsl(var(--primary) / 0.3);
+  }
+
+  .btn-hero:hover {
+    box-shadow: 
+      0 0 20px hsl(var(--primary) / 0.5),
+      0 0 40px hsl(var(--primary) / 0.3);
+  }
+
+  .btn-hero-filled {
+    @apply relative px-8 py-3 font-semibold uppercase tracking-wider transition-all duration-300;
+    @apply border border-primary bg-primary text-primary-foreground;
+    box-shadow: 0 0 10px hsl(var(--primary) / 0.3);
+  }
+
+  .btn-hero-filled:hover {
+    @apply bg-primary/90;
+    box-shadow: 
+      0 0 20px hsl(var(--primary) / 0.5),
+      0 0 40px hsl(var(--primary) / 0.3);
+  }
+
+  /* Section Heading */
+  .section-heading {
+    @apply text-primary font-bold mb-2;
+  }
+
+  .section-heading::before {
+    content: '$ ';
+    @apply text-muted-foreground;
+  }
+
+  /* Project Card Hover */
+  .project-card {
+    @apply relative overflow-hidden transition-all duration-500;
+  }
+
+  .project-card::after {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-500;
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary) / 0.1) 0%,
+      transparent 50%,
+      hsl(var(--secondary) / 0.1) 100%
+    );
+  }
+
+  .project-card:hover::after {
+    @apply opacity-100;
+  }
+
+  /* Timeline */
+  .timeline-line {
+    @apply absolute left-4 top-0 bottom-0 w-px;
+    background: linear-gradient(180deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+  }
+
+  .timeline-dot {
+    @apply absolute left-2.5 w-3 h-3 rounded-full bg-primary;
+    box-shadow: 0 0 10px hsl(var(--primary));
+  }
+}
+
+@layer utilities {
+  /* Text Gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+  }
+
+  /* Noise Texture */
+  .noise-bg {
+    position: relative;
+  }
+
+  .noise-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.02;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Fade In Animation */
+  .fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+  }
+
+  /* Typing Animation */
+  .typing {
+    overflow: hidden;
+    border-right: 2px solid hsl(var(--primary));
+    white-space: nowrap;
+    animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+  }
+}
+
+/* Keyframes */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes glitch-skew {
+  0% { transform: skew(0deg); }
+  20% { transform: skew(0deg); }
+  21% { transform: skew(2deg); }
+  22% { transform: skew(0deg); }
+  80% { transform: skew(0deg); }
+  81% { transform: skew(-1deg); }
+  82% { transform: skew(0deg); }
+  100% { transform: skew(0deg); }
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(31px, 9999px, 94px, 0); transform: skew(0.5deg); }
+  5% { clip: rect(70px, 9999px, 71px, 0); transform: skew(0.5deg); }
+  10% { clip: rect(29px, 9999px, 24px, 0); transform: skew(0.5deg); }
+  15% { clip: rect(85px, 9999px, 81px, 0); transform: skew(0.5deg); }
+  20% { clip: rect(65px, 9999px, 34px, 0); transform: skew(0.5deg); }
+  25% { clip: rect(25px, 9999px, 14px, 0); transform: skew(0.5deg); }
+  30% { clip: rect(58px, 9999px, 57px, 0); transform: skew(0.5deg); }
+  35% { clip: rect(30px, 9999px, 47px, 0); transform: skew(0.5deg); }
+  40% { clip: rect(95px, 9999px, 55px, 0); transform: skew(0.5deg); }
+  45% { clip: rect(15px, 9999px, 29px, 0); transform: skew(0.5deg); }
+  50% { clip: rect(2px, 9999px, 35px, 0); transform: skew(0.5deg); }
+  55% { clip: rect(40px, 9999px, 27px, 0); transform: skew(0.5deg); }
+  60% { clip: rect(61px, 9999px, 99px, 0); transform: skew(0.5deg); }
+  65% { clip: rect(14px, 9999px, 63px, 0); transform: skew(0.5deg); }
+  70% { clip: rect(77px, 9999px, 54px, 0); transform: skew(0.5deg); }
+  75% { clip: rect(55px, 9999px, 31px, 0); transform: skew(0.5deg); }
+  80% { clip: rect(19px, 9999px, 93px, 0); transform: skew(0.5deg); }
+  85% { clip: rect(26px, 9999px, 16px, 0); transform: skew(0.5deg); }
+  90% { clip: rect(68px, 9999px, 7px, 0); transform: skew(0.5deg); }
+  95% { clip: rect(43px, 9999px, 85px, 0); transform: skew(0.5deg); }
+  100% { clip: rect(64px, 9999px, 53px, 0); transform: skew(0.5deg); }
+}
+
+@keyframes glitch-anim2 {
+  0% { clip: rect(65px, 9999px, 100px, 0); transform: skew(0.5deg); }
+  5% { clip: rect(52px, 9999px, 74px, 0); transform: skew(0.5deg); }
+  10% { clip: rect(79px, 9999px, 85px, 0); transform: skew(0.5deg); }
+  15% { clip: rect(75px, 9999px, 5px, 0); transform: skew(0.5deg); }
+  20% { clip: rect(67px, 9999px, 61px, 0); transform: skew(0.5deg); }
+  25% { clip: rect(14px, 9999px, 79px, 0); transform: skew(0.5deg); }
+  30% { clip: rect(1px, 9999px, 66px, 0); transform: skew(0.5deg); }
+  35% { clip: rect(86px, 9999px, 30px, 0); transform: skew(0.5deg); }
+  40% { clip: rect(23px, 9999px, 98px, 0); transform: skew(0.5deg); }
+  45% { clip: rect(85px, 9999px, 72px, 0); transform: skew(0.5deg); }
+  50% { clip: rect(71px, 9999px, 75px, 0); transform: skew(0.5deg); }
+  55% { clip: rect(2px, 9999px, 48px, 0); transform: skew(0.5deg); }
+  60% { clip: rect(30px, 9999px, 16px, 0); transform: skew(0.5deg); }
+  65% { clip: rect(59px, 9999px, 50px, 0); transform: skew(0.5deg); }
+  70% { clip: rect(41px, 9999px, 62px, 0); transform: skew(0.5deg); }
+  75% { clip: rect(2px, 9999px, 82px, 0); transform: skew(0.5deg); }
+  80% { clip: rect(47px, 9999px, 73px, 0); transform: skew(0.5deg); }
+  85% { clip: rect(3px, 9999px, 27px, 0); transform: skew(0.5deg); }
+  90% { clip: rect(26px, 9999px, 55px, 0); transform: skew(0.5deg); }
+  95% { clip: rect(42px, 9999px, 97px, 0); transform: skew(0.5deg); }
+  100% { clip: rect(38px, 9999px, 49px, 0); transform: skew(0.5deg); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: hsl(var(--primary)) }
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.5);
+}
